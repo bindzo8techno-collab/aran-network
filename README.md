@@ -13,6 +13,21 @@ pnpm dev
 
 The app is available at [http://localhost:3000](http://localhost:3000).
 
+## Blog image storage
+
+Post cover images are stored in RustFS using its S3-compatible API. Copy the
+`RUSTFS_*` values from `.env.example` into `.env`, then start the service:
+
+```bash
+docker compose up -d rustfs
+```
+
+The S3 API is available at `http://127.0.0.1:9000`; the RustFS console is at
+`http://127.0.0.1:9001`. Compose uses a named volume to preserve uploaded
+objects. The example credentials and loopback port bindings are for local
+development; use unique credentials and TLS before exposing RustFS beyond the
+local machine.
+
 ## Available commands
 
 - `pnpm dev` — start the development server
