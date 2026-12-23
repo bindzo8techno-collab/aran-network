@@ -3,7 +3,6 @@ import "./globals.css";
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import JsonLd from "@/components/JsonLd";
-import SiteShell from "@/components/SiteShell";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 

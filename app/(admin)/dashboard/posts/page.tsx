@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { getPostSeoScore } from "@/lib/post-seo"
 import { PostList } from "./post-list"
+export const dynamic = "force-dynamic";
 
 export default async function PostsPage() {
   const [records, totalCount, publishedCount, draftCount, categories] = await Promise.all([

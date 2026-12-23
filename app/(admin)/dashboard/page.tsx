@@ -12,7 +12,7 @@ import {
 import { prisma } from "@/lib/prisma"
 import { getPostSeoScore } from "@/lib/post-seo"
 import { PublishingTrendChart } from "./publishing-trend-chart"
-
+export const dynamic = "force-dynamic";
 const MONTHS_TO_SHOW = 6
 
 function monthKey(date: Date) {

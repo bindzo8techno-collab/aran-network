@@ -8,6 +8,7 @@ import { createPageMetadata, SITE_URL } from "@/lib/seo";
 
 const BLOG_DESCRIPTION =
   "Practical security, smart home and networking advice for homes and businesses in Trichy.";
+export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
   title: "Security & Smart Living Blog",

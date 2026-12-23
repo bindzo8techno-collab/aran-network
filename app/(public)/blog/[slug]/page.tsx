@@ -20,6 +20,7 @@ import {
   getFirstBlogParagraph,
   parseBlogContent,
 } from "@/lib/blog-content";
+export const dynamic = "force-dynamic";
 
 const getPublishedPost = cache((slug: string) =>
   prisma.post.findFirst({

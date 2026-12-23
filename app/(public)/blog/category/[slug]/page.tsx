@@ -11,7 +11,7 @@ import {
   SITE_URL,
   truncateDescription,
 } from "@/lib/seo";
-
+export const dynamic = "force-dynamic";
 const getCategoryArchive = cache((slug: string) =>
   prisma.category.findFirst({
     where: {
