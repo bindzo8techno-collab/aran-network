@@ -80,8 +80,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # Build Next.js
 RUN --mount=type=secret,id=DATABASE_URL,env=DATABASE_URL \
-    --mount=type=secret,id=BETTER_AUTH_SECRET,env=AUTH_SECRET \
-    --mount=type=secret,id=BETTER_AUTH_URL,env=AUTH_URL \
+    --mount=type=secret,id=BETTER_AUTH_SECRET,env=BETTER_AUTH_SECRET \
+    --mount=type=secret,id=BETTER_AUTH_URL,env=BETTER_AUTH_URL \
     --mount=type=secret,id=AUTH_TRUST_HOST,env=AUTH_TRUST_HOST \
     --mount=type=secret,id=GTM_ID,env=GTM_ID \
     --mount=type=secret,id=GA_MEASUREMENT_ID,env=GA_MEASUREMENT_ID \
