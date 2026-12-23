@@ -67,7 +67,6 @@ jobs:
             GTM_ID=${{ secrets.GTM_ID }}
             GA_MEASUREMENT_ID=${{ secrets.GA_MEASUREMENT_ID }}
 
-
       - name: Build and push Prisma migration image
         uses: docker/build-push-action@v7
         with:
@@ -85,14 +84,12 @@ jobs:
     environment: production
 
     steps:
-
       # --------------------------------------------------
       # 1. Checkout repository
       # --------------------------------------------------
 
       - name: Checkout code
         uses: actions/checkout@v7
-
 
       # --------------------------------------------------
       # 2. Create VPS application directory
@@ -114,7 +111,6 @@ jobs:
             docker network inspect web_network >/dev/null 2>&1 || \
               docker network create web_network
 
-
       # --------------------------------------------------
       # 3. Copy docker-compose.yml to VPS
       # --------------------------------------------------
@@ -129,7 +125,6 @@ jobs:
 
           source: "docker-compose.yml"
           target: "apps/aran-network"
-
 
       # --------------------------------------------------
       # 4. Deploy
@@ -155,7 +150,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
 
-          envs: DATABASE_URL, AUTH_TRUST_HOST, BETTER_AUTH_SECRET, BETTER_AUTH_URL,GTM_ID, GA_MEASUREMENT_ID, GHCR_USERNAME, GHCR_TOKEN, MIGRATOR_IMAGE
+          envs: DATABASE_URL,AUTH_TRUST_HOST,BETTER_AUTH_SECRET,BETTER_AUTH_URL,GTM_ID,GA_MEASUREMENT_ID,GHCR_USERNAME,GHCR_TOKEN,MIGRATOR_IMAGE
 
           script: |
             set -eu
@@ -175,6 +170,11 @@ jobs:
               --password-stdin
 
             echo "Creating production .env..."
+
+            if [ -z "${DATABASE_URL:-}" ]; then
+              echo "ERROR: DATABASE_URL is empty!" >&2
+              exit 1
+            fi
 
             cat > .env <<EOF
             DATABASE_URL=$DATABASE_URL
