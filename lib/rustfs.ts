@@ -6,7 +6,7 @@ import {
 } from "@aws-sdk/client-s3"
 
 const endpoint = process.env.RUSTFS_ENDPOINT ?? "http://127.0.0.1:9000"
-export const rustfsBucket = process.env.RUSTFS_BUCKET ?? "aran-blog-assets"
+export const rustfsBucket = process.env.RUSTFS_BUCKET ?? "aran-network"
 export const rustfsPublicUrl = (process.env.RUSTFS_PUBLIC_URL ?? endpoint).replace(/\/$/, "")
 
 export const rustfs = new S3Client({

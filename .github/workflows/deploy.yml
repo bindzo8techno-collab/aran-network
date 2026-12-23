@@ -66,6 +66,13 @@ jobs:
             BETTER_AUTH_URL=${{ secrets.BETTER_AUTH_URL }}
             GTM_ID=${{ secrets.GTM_ID }}
             GA_MEASUREMENT_ID=${{ secrets.GA_MEASUREMENT_ID }}
+            RUSTFS_ACCESS_KEY=${{ secrets.RUSTFS_ACCESS_KEY }}
+            RUSTFS_SECRET_KEY=${{ secrets.RUSTFS_SECRET_KEY }}
+            RUSTFS_ENDPOINT=${{ secrets.RUSTFS_ENDPOINT }}
+            RUSTFS_BUCKET=${{ secrets.RUSTFS_BUCKET }}
+            RUSTFS_PUBLIC_URL=${{ secrets.RUSTFS_PUBLIC_URL }}
+            RUSTFS_REGION=${{ secrets.RUSTFS_REGION }}
+
 
       - name: Build and push Prisma migration image
         uses: docker/build-push-action@v7
@@ -140,6 +147,12 @@ jobs:
           BETTER_AUTH_URL: ${{ secrets.BETTER_AUTH_URL }}
           GTM_ID: ${{ secrets.GTM_ID }}
           GA_MEASUREMENT_ID: ${{ secrets.GA_MEASUREMENT_ID }}
+          RUSTFS_ACCESS_KEY: ${{ secrets.RUSTFS_ACCESS_KEY }}
+          RUSTFS_SECRET_KEY: ${{ secrets.RUSTFS_SECRET_KEY }}
+          RUSTFS_ENDPOINT: ${{ secrets.RUSTFS_ENDPOINT }}
+          RUSTFS_BUCKET: ${{ secrets.RUSTFS_BUCKET }}
+          RUSTFS_PUBLIC_URL: ${{ secrets.RUSTFS_PUBLIC_URL }}
+          RUSTFS_REGION: ${{ secrets.RUSTFS_REGION }}
           GHCR_USERNAME: ${{ secrets.GHCR_USERNAME }}
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
           MIGRATOR_IMAGE: ghcr.io/${{ github.repository }}:migrator
@@ -150,7 +163,7 @@ jobs:
           username: ${{ secrets.SERVER_USER }}
           key: ${{ secrets.SERVER_SSH_KEY }}
 
-          envs: DATABASE_URL,AUTH_TRUST_HOST,BETTER_AUTH_SECRET,BETTER_AUTH_URL,GTM_ID,GA_MEASUREMENT_ID,GHCR_USERNAME,GHCR_TOKEN,MIGRATOR_IMAGE
+          envs: DATABASE_URL,AUTH_TRUST_HOST,BETTER_AUTH_SECRET,BETTER_AUTH_URL,GTM_ID,GA_MEASUREMENT_ID,GHCR_USERNAME,GHCR_TOKEN,MIGRATOR_IMAGE,RUSTFS_ACCESS_KEY,RUSTFS_SECRET_KEY,RUSTFS_ENDPOINT,RUSTFS_BUCKET,RUSTFS_PUBLIC_URL,RUSTFS_REGION
 
           script: |
             set -eu
@@ -183,6 +196,12 @@ jobs:
             BETTER_AUTH_URL=$BETTER_AUTH_URL
             GTM_ID=$GTM_ID
             GA_MEASUREMENT_ID=$GA_MEASUREMENT_ID
+            RUSTFS_ACCESS_KEY=$RUSTFS_ACCESS_KEY
+            RUSTFS_SECRET_KEY=$RUSTFS_SECRET_KEY
+            RUSTFS_ENDPOINT=$RUSTFS_ENDPOINT
+            RUSTFS_BUCKET=$RUSTFS_BUCKET
+            RUSTFS_PUBLIC_URL=$RUSTFS_PUBLIC_URL
+            RUSTFS_REGION=$RUSTFS_REGION
             EOF
 
             chmod 600 .env

@@ -85,6 +85,12 @@ RUN --mount=type=secret,id=DATABASE_URL,env=DATABASE_URL \
     --mount=type=secret,id=AUTH_TRUST_HOST,env=AUTH_TRUST_HOST \
     --mount=type=secret,id=GTM_ID,env=GTM_ID \
     --mount=type=secret,id=GA_MEASUREMENT_ID,env=GA_MEASUREMENT_ID \
+    --mount=type=secret,id=RUSTFS_ACCESS_KEY,env=RUSTFS_ACCESS_KEY \
+    --mount=type=secret,id=RUSTFS_SECRET_KEY,env=RUSTFS_SECRET_KEY \
+    --mount=type=secret,id=RUSTFS_ENDPOINT,env=RUSTFS_ENDPOINT \
+    --mount=type=secret,id=RUSTFS_BUCKET,env=RUSTFS_BUCKET \
+    --mount=type=secret,id=RUSTFS_PUBLIC_URL,env=RUSTFS_PUBLIC_URL \
+    --mount=type=secret,id=RUSTFS_REGION,env=RUSTFS_REGION \
     pnpm run build
 
 # ============================================================
