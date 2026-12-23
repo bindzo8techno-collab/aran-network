@@ -4,7 +4,7 @@
 # 1. Dependencies
 # ============================================================
 
-FROM node:20-alpine AS deps
+FROM node:22-alpine AS deps
 
 RUN apk add --no-cache libc6-compat openssl python3 make g++
 
@@ -28,7 +28,7 @@ RUN pnpm config set ignore-scripts false && \
 # Prisma migration runner
 # ============================================================
 
-FROM node:20-alpine AS migrator
+FROM node:22-alpine AS migrator
 
 RUN apk add --no-cache libc6-compat openssl
 
@@ -58,7 +58,7 @@ CMD ["./node_modules/.bin/prisma", "migrate", "deploy"]
 # 2. Builder
 # ============================================================
 
-FROM node:20-alpine AS builder
+FROM node:22-alpine AS builder
 
 RUN apk add --no-cache libc6-compat openssl
 
@@ -97,7 +97,7 @@ RUN --mount=type=secret,id=DATABASE_URL,env=DATABASE_URL \
 # 3. Production Runner
 # ============================================================
 
-FROM node:20-alpine AS runner
+FROM node:22-alpine AS runner
 
 WORKDIR /app
 
