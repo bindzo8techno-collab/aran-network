@@ -19,6 +19,7 @@ jobs:
   build-and-push:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
       - name: Checkout code
@@ -81,6 +82,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: build-and-push
     runs-on: ubuntu-latest
+    environment: production
 
     steps:
 
