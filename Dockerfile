@@ -6,7 +6,7 @@
 
 FROM node:20-alpine AS deps
 
-RUN apk add --no-cache libc6-compat openssl
+RUN apk add --no-cache libc6-compat openssl python3 make g++
 
 WORKDIR /app
 
@@ -15,6 +15,8 @@ ENV PATH="$PNPM_HOME:$PATH"
 
 RUN corepack enable && \
     corepack prepare pnpm@12.5.1 --activate
+
+ENV npm_config_nodedir=/usr/local
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* ./
 
