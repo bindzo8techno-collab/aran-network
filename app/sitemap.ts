@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { ALL_PRODUCTS } from "@/constants";
+import { ALL_PRODUCTS, PRODUCT_CATEGORIES } from "@/constants";
 import { SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/products",
     "/contact",
+    ...PRODUCT_CATEGORIES.map((category) => category.path),
     ...ALL_PRODUCTS.map((product) => product.path),
   ];
 

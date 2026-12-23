@@ -1,5 +1,19 @@
 {
   "skills": {
+    "autonomous-coding": {
+      "commit": "31e6bf12141aeab8624138ed8f8568961a2fa452",
+      "computedHash": "6c887719c1f7fde64fe6d170da3c71681679de7730133e032a7354f81d95932f",
+      "skillPath": ".agents/skills/autonomous-coding/SKILL.md",
+      "source": "ueberdosis/tiptap",
+      "sourceType": "github"
+    },
+    "create-pr": {
+      "commit": "31e6bf12141aeab8624138ed8f8568961a2fa452",
+      "computedHash": "4b5dbb55f3e1dfa855a506d7f76f83dd5dc089722e257c552d9fb968623474ba",
+      "skillPath": ".agents/skills/create-pr/SKILL.md",
+      "source": "ueberdosis/tiptap",
+      "sourceType": "github"
+    },
     "migrate-radix-to-base": {
       "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
@@ -73,11 +87,32 @@
       "source": "prisma/skills",
       "sourceType": "github"
     },
+    "review-changes": {
+      "commit": "31e6bf12141aeab8624138ed8f8568961a2fa452",
+      "computedHash": "e3474f47e512db6c6d32ac210725419308957c33cc27726f2b0f0e3f8f99658d",
+      "skillPath": ".agents/skills/review-changes/SKILL.md",
+      "source": "ueberdosis/tiptap",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
       "skillPath": "skills/shadcn/SKILL.md",
       "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "tiptap": {
+      "commit": "31e6bf12141aeab8624138ed8f8568961a2fa452",
+      "computedHash": "75e80435dd1ff884dc0c7d20f06d593da95b10f836638631e7dc77b926905da3",
+      "skillPath": ".agents/skills/tiptap/SKILL.md",
+      "source": "ueberdosis/tiptap",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "31e6bf12141aeab8624138ed8f8568961a2fa452",
+      "computedHash": "0d9fe3de2019a3259a9d940d4387aebe4246bfccfc40fd8f0207dea260143f59",
+      "skillPath": ".agents/skills/unslop/SKILL.md",
+      "source": "ueberdosis/tiptap",
       "sourceType": "github"
     }
   },

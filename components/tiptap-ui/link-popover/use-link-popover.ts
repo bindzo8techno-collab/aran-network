@@ -151,7 +151,7 @@ export function useLinkHandler(props: LinkHandlerProps) {
     const { selection } = editor.state
     const shouldInsertText = selection.empty && !isLinkActive(editor)
 
-    let chain = editor.chain()
+    let chain = editor.chain().focus()
 
     if (shouldInsertText) {
       chain = chain.insertContent({

@@ -168,7 +168,7 @@ const LinkMain: React.FC<LinkMainProps> = ({
               type="button"
               onClick={() => setLink()}
               title="Apply link"
-              disabled={!url && !isActive}
+              disabled={!url}
               variant="ghost"
             >
               <CornerDownLeftIcon className="tiptap-button-icon" />
@@ -183,7 +183,7 @@ const LinkMain: React.FC<LinkMainProps> = ({
                 type="button"
                 onClick={openLink}
                 title="Open in new window"
-                disabled={!url && !isActive}
+                disabled={!url}
                 variant="ghost"
               >
                 <ExternalLinkIcon className="tiptap-button-icon" />
@@ -195,7 +195,7 @@ const LinkMain: React.FC<LinkMainProps> = ({
                 type="button"
                 onClick={removeLink}
                 title="Remove link"
-                disabled={!url && !isActive}
+                disabled={!isActive}
                 variant="ghost"
               >
                 <TrashIcon className="tiptap-button-icon" />

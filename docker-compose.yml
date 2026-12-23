@@ -1,0 +1,33 @@
+services:
+  web:
+    image: ghcr.io/bindzo8techno-collab/aran-network:latest
+    container_name: aran-network
+    restart: unless-stopped
+
+    init: true
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+    env_file:
+      - .env
+
+    environment:
+      AUTH_TRUST_HOST: "true"
+
+    networks:
+      - web_network
+    volumes:
+      - ./data:/data
+
+networks:
+  web_network:
+    external: true

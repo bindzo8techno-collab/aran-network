@@ -1,3 +1,15 @@
+import { SITE_URL } from "@/lib/seo"
+
+export function isInternalLink(href?: string) {
+  if (!href) return false
+  if (href.startsWith("/") && !href.startsWith("//")) return true
+  try {
+    return new URL(href).origin === new URL(SITE_URL).origin
+  } catch {
+    return false
+  }
+}
+
 export function getPostSeoScore(post: {
   title: string
   slug: string
@@ -31,7 +43,7 @@ export function getPostSeoScore(post: {
   const hasInternalLink = (node: unknown): boolean => {
     if (!node || typeof node !== "object") return false
     const value = node as { type?: string; marks?: Array<{ type?: string; attrs?: { href?: string } }>; content?: unknown[] }
-    if (value.marks?.some((mark) => mark.type === "link" && mark.attrs?.href?.startsWith("/"))) return true
+    if (value.marks?.some((mark) => mark.type === "link" && isInternalLink(mark.attrs?.href))) return true
     return (value.content ?? []).some(hasInternalLink)
   }
 

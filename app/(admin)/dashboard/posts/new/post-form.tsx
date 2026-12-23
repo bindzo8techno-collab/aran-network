@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { SimpleEditor } from "@/components/tiptap-templates/simple/simple-editor"
-import { SITE_URL } from "@/lib/seo"
+import { isInternalLink } from "@/lib/post-seo"
 import { savePost, type PostInput } from "../actions"
 
 const postSchema = z.object({
@@ -100,16 +100,6 @@ function parseEditorContent(value?: string) {
 
 function slugify(value: string) {
   return value.trim().toLocaleLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
-}
-
-function isInternalLink(href?: string) {
-  if (!href) return false
-  if (href.startsWith("/") && !href.startsWith("//")) return true
-  try {
-    return new URL(href).origin === new URL(SITE_URL).origin
-  } catch {
-    return false
-  }
 }
 
 export function PostForm({ post, categories, internalLinks = [] }: { post?: ExistingPost; categories: CategoryOption[]; internalLinks?: Array<{ label: string; href: string }> }) {
@@ -265,7 +255,9 @@ export function PostForm({ post, categories, internalLinks = [] }: { post?: Exis
     setErrorMessage("")
     setNotice("Saving post…")
     try {
-      const result = await savePost({ ...values, status: nextStatus } as PostInput, post?.id)
+      // Send plain JSON so React Flight preserves ProseMirror mark attributes.
+      const content = JSON.parse(JSON.stringify(values.content))
+      const result = await savePost({ ...values, content, status: nextStatus } as PostInput, post?.id)
       if (!result.ok) {
         setErrorMessage(result.message)
         setNotice("Could not save post")

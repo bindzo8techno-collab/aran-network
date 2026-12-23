@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import Image from 'next/image';
 import { PARTNERS } from '../constants';
 
 interface PartnersProps {
@@ -109,9 +110,13 @@ const Partners: React.FC<PartnersProps> = ({
                 className="flex-shrink-0 w-48 mx-8 flex items-center justify-center h-24" 
                 title={partner.name}
               >
-                <img
+                <Image
                   src={partner.logoUrl}
                   alt={partner.name}
+                  width={240}
+                  height={88}
+                  sizes="(max-width: 640px) 29vw, 131px"
+                  loading="lazy"
                   className="max-h-12 w-auto object-contain transition-all duration-300 cursor-pointer hover:scale-110"
                 />
               </div>
@@ -124,9 +129,13 @@ const Partners: React.FC<PartnersProps> = ({
                 className="flex-shrink-0 w-48 mx-8 flex items-center justify-center h-24" 
                 title={partner.name}
               >
-                <img
+                <Image
                   src={partner.logoUrl}
                   alt={partner.name}
+                  width={240}
+                  height={88}
+                  sizes="(max-width: 640px) 29vw, 131px"
+                  loading="lazy"
                   className="max-h-12 w-auto object-contain transition-all duration-300 cursor-pointer hover:scale-110"
                 />
               </div>

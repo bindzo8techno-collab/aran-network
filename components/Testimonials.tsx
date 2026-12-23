@@ -2,18 +2,18 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { TESTIMONIALS } from '../constants';
 import type { Testimonial } from '../types';
 import {
-  ChatBubbleLeftRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from './icons';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { Quote } from 'lucide-react';
 
 const TestimonialCard: React.FC<{ testimonial: Testimonial }> = ({
   testimonial,
 }) => (
   <div className="bg-white p-8 rounded-lg shadow-lg h-full flex flex-col mx-4">
     <div className="flex-grow mb-6">
-      <ChatBubbleLeftRightIcon className="h-8 w-8 text-primary mb-4" />
+      <Quote aria-hidden="true" className="size-8 text-primary mb-4" />
       <p className="text-gray-600 italic">
         &quot;{testimonial.quote}&quot;
       </p>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Testimonials from '../components/Testimonials';
 import Partners from '../components/Partners';
 import {
@@ -47,10 +48,14 @@ const About: React.FC = () => {
       <Breadcrumb items={breadcrumbItems} />
       {/* Page Header */}
       <section className="relative bg-dark text-white py-20 md:py-32">
-        <img
-          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop"
+        <Image
+          src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=75&w=1920&auto=format&fit=crop"
           alt="Aran Network Team Collaboration"
-          className="absolute inset-0 w-full h-full object-cover"
+          fill
+          sizes="100vw"
+          preload
+          fetchPriority="high"
+          className="object-cover"
         />
         <div className="absolute inset-0 bg-black/60"></div>
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -100,9 +105,9 @@ const About: React.FC = () => {
                       <point.icon className="h-6 w-6" />
                     </div>
                     <div className="ml-4">
-                      <h4 className="text-lg font-semibold text-dark">
+                      <h3 className="text-lg font-semibold text-dark">
                         {point.title}
-                      </h4>
+                      </h3>
                       <p className="text-gray-600 mt-1">
                         {point.description}
                       </p>
@@ -112,10 +117,14 @@ const About: React.FC = () => {
               </div>
             </div>
             <div>
-              <img
-                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1784&auto=format&fit=crop"
+              <Image
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=75&w=1200&auto=format&fit=crop"
                 alt="Aran Network Team"
-                className="rounded-lg shadow-2xl w-full h-auto object-cover"
+                width={1784}
+                height={1171}
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                loading="lazy"
+                className="h-auto w-full rounded-lg object-cover shadow-2xl"
               />
             </div>
           </div>

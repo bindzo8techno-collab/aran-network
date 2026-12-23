@@ -54,6 +54,76 @@ body,
   font-family: "DM Sans", sans-serif;
 }
 
+.simple-editor-content .tiptap.ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin: 1.25rem 0;
+  overflow: hidden;
+}
+
+.simple-editor-content .tiptap.ProseMirror th,
+.simple-editor-content .tiptap.ProseMirror td {
+  min-width: 1em;
+  border: 1px solid var(--tt-gray-light-a-200);
+  padding: 0.6rem 0.75rem;
+  vertical-align: top;
+  position: relative;
+}
+
+.simple-editor-content .tiptap.ProseMirror th {
+  background: var(--tt-gray-light-50);
+  font-weight: 600;
+  text-align: left;
+}
+
+.simple-editor-content .tiptap.ProseMirror .selectedCell:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tt-brand-color-100, rgba(59, 130, 246, 0.12));
+  pointer-events: none;
+}
+
+.table-controls-popover {
+  width: 272px;
+  padding: 0.875rem;
+  border: 1px solid var(--tt-popover-border-color);
+  border-radius: 0.75rem;
+  background: var(--tt-popover-bg-color);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  color: var(--tt-theme-text);
+}
+
+.table-controls-heading {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.1rem 0 0.75rem;
+  font-size: 0.875rem;
+}
+
+.table-controls-heading span {
+  color: var(--tt-popover-text-color);
+  font-size: 0.75rem;
+}
+
+.table-insert-grid,
+.table-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.375rem;
+}
+
+.table-action-grid .tiptap-button {
+  justify-content: flex-start;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+}
+
+.table-delete-action {
+  color: #b42318;
+}
+
 .simple-editor-wrapper {
   width: 100vw;
   height: 100vh;
@@ -106,6 +176,23 @@ body,
 .post-editor-shell .simple-editor-content .tiptap.ProseMirror.simple-editor {
   min-height: 620px;
   padding: 2rem;
+}
+
+.post-preview-editor {
+  width: 100%;
+}
+
+.post-preview-editor .simple-editor-content {
+  display: block;
+  max-width: none;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.post-preview-editor .simple-editor-content .tiptap.ProseMirror.simple-editor {
+  min-height: 0;
+  padding: 0;
 }
 
 @media screen and (max-width: 480px) {

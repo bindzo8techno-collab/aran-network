@@ -3,12 +3,7 @@
 import React, { useState } from 'react';
 import { CONTACT_INFO, PRODUCT_CATEGORIES } from '../constants';
 import Spinner from '../components/Spinner';
-import {
-  MapPinIcon,
-  PhoneIcon,
-  EnvelopeIcon,
-  WhatsAppIcon,
-} from '../components/icons';
+import { Mail, MapPin, MessageCircle, PhoneCall } from 'lucide-react';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import Breadcrumb from '../components/Breadcrumb';
 import type { BreadcrumbItem } from '../types';
@@ -470,7 +465,7 @@ const Contact: React.FC = () => {
               </div>
               <div className="flex items-start">
                 <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-secondary rounded-lg">
-                  <MapPinIcon className="h-6 w-6 text-primary" />
+                  <MapPin aria-hidden="true" className="size-6 text-primary" />
                 </div>
                 <div className="ml-4">
                   <h4 className="text-lg font-medium text-dark">Our Address</h4>
@@ -479,7 +474,7 @@ const Contact: React.FC = () => {
               </div>
               <div className="flex items-start">
                 <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-secondary rounded-lg">
-                  <PhoneIcon className="h-6 w-6 text-primary" />
+                  <PhoneCall aria-hidden="true" className="size-6 text-primary" />
                 </div>
                 <div className="ml-4">
                   <h4 className="text-lg font-medium text-dark">Phone</h4>
@@ -496,7 +491,10 @@ const Contact: React.FC = () => {
               {CONTACT_INFO.whatsapp && (
                 <div className="flex items-start">
                   <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-secondary rounded-lg">
-                    <WhatsAppIcon className="h-6 w-6 text-primary" />
+                    <MessageCircle
+                      aria-hidden="true"
+                      className="size-6 text-primary"
+                    />
                   </div>
                   <div className="ml-4">
                     <h4 className="text-lg font-medium text-dark">WhatsApp</h4>
@@ -518,7 +516,7 @@ const Contact: React.FC = () => {
               )}
               <div className="flex items-start">
                 <div className="flex-shrink-0 h-10 w-10 flex items-center justify-center bg-secondary rounded-lg">
-                  <EnvelopeIcon className="h-6 w-6 text-primary" />
+                  <Mail aria-hidden="true" className="size-6 text-primary" />
                 </div>
                 <div className="ml-4">
                   <h4 className="text-lg font-medium text-dark">Email</h4>

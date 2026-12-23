@@ -160,6 +160,7 @@
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Products', path: '/products' },
+    { name: 'Blog', path: '/blog' },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -2056,7 +2057,7 @@
     {
       id: 'surveillance-monitoring',
       name: 'Surveillance & Monitoring',
-      path: '/products#surveillance-monitoring',
+      path: '/products/surveillance-monitoring',
       shortDescription:
         'Advanced CCTV solutions to keep a watchful eye on your assets and properties.',
       description:
@@ -2069,7 +2070,7 @@
     {
       id: 'access-control',
       name: 'Access Control Solutions',
-      path: '/products#access-control',
+      path: '/products/access-control',
       shortDescription:
         'Manage and monitor entry to your premises with advanced, keyless solutions.',
       description:
@@ -2082,7 +2083,7 @@
     {
       id: 'alarm-safety',
       name: 'Alarm & Safety Systems',
-      path: '/products#alarm-safety',
+      path: '/products/alarm-safety',
       shortDescription:
         'Proactive detection and alert systems to protect against intrusion, fire, and theft.',
       description:
@@ -2095,7 +2096,7 @@
     {
       id: 'communication-systems',
       name: 'Communication Systems',
-      path: '/products#communication-systems',
+      path: '/products/communication-systems',
       shortDescription:
         'Reliable systems for clear, instant communication in any environment.',
       description:
@@ -2108,7 +2109,7 @@
     {
       id: 'smart-it-solutions',
       name: 'Smart & IT Solutions',
-      path: '/products#smart-it-solutions',
+      path: '/products/smart-it-solutions',
       shortDescription:
         'Integrate and automate your environment for intelligent living and robust business operations.',
       description:

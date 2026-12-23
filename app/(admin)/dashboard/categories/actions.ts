@@ -42,7 +42,10 @@ export async function saveCategory(input: CategoryInput, categoryId?: number) {
         return { ok: false as const, message: "A category cannot be nested beneath one of its descendants." }
       }
       seen.add(ancestorId)
-      const ancestor = await prisma.category.findUnique({ where: { id: ancestorId }, select: { parentId: true } })
+      const ancestor: { parentId: number | null } | null = await prisma.category.findUnique({
+        where: { id: ancestorId },
+        select: { parentId: true },
+      })
       if (!ancestor) return { ok: false as const, message: "The selected parent category no longer exists." }
       ancestorId = ancestor.parentId
     }

@@ -2,11 +2,11 @@ import React, { useState, useEffect, useRef } from 'react';
 import { NAV_LINKS, PRODUCT_CATEGORIES } from '../constants';
 import {
   ChevronDownIcon,
-  ChevronRightIcon,
   Bars3Icon,
   XMarkIcon,
 } from './icons';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 const LOGO = '/optimized/aran_logo.webp';
@@ -26,6 +26,8 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuPanelRef = useRef<HTMLDivElement>(null);
+  const desktopProductsRef = useRef<HTMLDivElement>(null);
+  const desktopProductsButtonRef = useRef<HTMLButtonElement>(null);
 
   const pathname = usePathname();
 
@@ -36,6 +38,32 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (!desktopProductsOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !desktopProductsRef.current?.contains(event.target)
+      ) {
+        setDesktopProductsOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setDesktopProductsOpen(false);
+        desktopProductsButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [desktopProductsOpen]);
 
   // Handle body scroll and focus trapping for mobile menu
   useEffect(() => {
@@ -121,7 +149,14 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                   className="text-2xl font-bold tracking-wider text-dark"
                   aria-label="Aran Network Home"
                 >
-                  <img src={LOGO} alt="Aran Network Logo" style={{ height: '55px' }} />
+                  <Image
+                    src={LOGO}
+                    alt="Aran Network Logo"
+                    width={334}
+                    height={248}
+                    sizes="74px"
+                    className="h-[55px] w-auto"
+                  />
                 </Link>
               </div>
             </div>
@@ -132,54 +167,64 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                   link.name === 'Products' ? (
                     <div
                       key={link.name}
+                      ref={desktopProductsRef}
                       className="relative"
-                      onMouseEnter={() => setDesktopProductsOpen(true)}
-                      onMouseLeave={() => setDesktopProductsOpen(false)}
-                    >
-                      <Link
-                        href={link.path}
-                        className={
-                          `${navLinkClasses(pathname === link.path)} flex items-center`
+                      onBlur={(event) => {
+                        const nextFocusedElement = event.relatedTarget;
+                        if (
+                          !(nextFocusedElement instanceof Node) ||
+                          !event.currentTarget.contains(nextFocusedElement)
+                        ) {
+                          setDesktopProductsOpen(false);
                         }
+                      }}
+                    >
+                      <button
+                        ref={desktopProductsButtonRef}
+                        type="button"
+                        onClick={() =>
+                          setDesktopProductsOpen((isOpen) => !isOpen)
+                        }
+                        className={`${navLinkClasses(pathname === link.path)} flex items-center`}
                         aria-haspopup="true"
-                        aria-label="View our products"
+                        aria-expanded={desktopProductsOpen}
+                        aria-controls="desktop-products-menu"
                       >
                         {link.name}
-                        <ChevronDownIcon className="ml-1 h-4 w-4 transition-transform duration-300 group-hover:rotate-180" />
-                      </Link>
+                        <ChevronDownIcon
+                          className={`ml-1 h-4 w-4 transition-transform duration-300 ${
+                            desktopProductsOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
                       <div
-                        className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max bg-white rounded-lg shadow-xl py-2 z-50 ring-1 ring-black ring-opacity-5 transition-all duration-300 ease-out-expo ${desktopProductsOpen
+                        id="desktop-products-menu"
+                        className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max rounded-lg bg-white py-2 shadow-xl ring-1 ring-black ring-opacity-5 z-50 transition-all duration-300 ease-out-expo ${
+                          desktopProductsOpen
                             ? 'opacity-100 visible translate-y-0'
                             : 'opacity-0 invisible -translate-y-2'
-                          }`}
+                        }`}
                       >
+                        <Link
+                          href={link.path}
+                          onClick={closeAllMenus}
+                          className="block whitespace-nowrap px-4 py-2 text-sm font-semibold text-primary hover:bg-secondary"
+                        >
+                          All Products
+                        </Link>
                         {PRODUCT_CATEGORIES.map((category) => (
                           <div
                             key={category.id}
-                            className="relative group/category"
+                            className="relative"
                           >
                             <Link
                               href={category.path}
                               onClick={closeAllMenus}
-                              className="flex justify-between items-center w-full whitespace-nowrap px-4 py-2 text-sm text-gray-700 hover:bg-secondary hover:text-primary transition-colors duration-200"
+                              className="block w-full whitespace-nowrap px-4 py-2 text-sm text-gray-700 transition-colors duration-200 hover:bg-secondary hover:text-primary"
                               aria-label={`View ${category.name} products`}
                             >
                               {category.name}
-                              <ChevronRightIcon className="h-4 w-4 ml-4" />
                             </Link>
-                            <div className="absolute top-0 left-full -mt-2 w-64 bg-white rounded-lg shadow-xl py-2 z-50 ring-1 ring-black ring-opacity-5 transition-all duration-300 ease-out-expo opacity-0 invisible group-hover/category:opacity-100 group-hover/category:visible group-hover/category:translate-x-0 -translate-x-2">
-                              {category.products.map((product) => (
-                                <Link
-                                  key={product.id}
-                                  href={product.path}
-                                  onClick={closeAllMenus}
-                                  className="block w-full whitespace-nowrap px-4 py-2 text-sm text-gray-700 hover:bg-secondary hover:text-primary transition-colors duration-200"
-                                  aria-label={`View ${product.name}`}
-                                >
-                                  {product.name}
-                                </Link>
-                              ))}
-                            </div>
                           </div>
                         ))}
                       </div>
@@ -215,13 +260,13 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
                   ref={menuButtonRef}
                   onClick={() => setIsOpen(!isOpen)}
                   type="button"
-                  className="inline-flex items-center justify-center p-2 rounded-md text-dark hover:text-white hover:bg-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-white transition-colors duration-200"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-gray-200 bg-white px-4 text-sm font-semibold text-dark shadow-sm transition-colors hover:border-primary hover:text-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-white"
                   aria-controls="mobile-menu"
                   aria-expanded={isOpen}
-                  aria-label="Toggle navigation menu"
+                  aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 >
-                  <span className="sr-only">Open main menu</span>
-                  <Bars3Icon className="block h-6 w-6" />
+                  <Bars3Icon className="block size-5" />
+                  <span>Menu</span>
                 </button>
               </div>
             </div>
@@ -249,7 +294,7 @@ const Header: React.FC<HeaderProps> = ({ onOpenEnquiry }) => {
         <div
           ref={menuPanelRef}
           id="mobile-menu"
-          className={`relative ml-auto h-full w-full max-w-xs bg-white shadow-xl transform transition-transform duration-300 ease-out-expo ${isOpen ? 'translate-x-0' : 'translate-x-full'
+          className={`relative ml-auto h-full w-full max-w-sm bg-white shadow-xl transform transition-transform duration-300 ease-out-expo ${isOpen ? 'translate-x-0' : 'translate-x-full'
             }`}
         >
           <div className="flex items-center justify-between p-4 border-b">

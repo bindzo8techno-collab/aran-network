@@ -1,47 +1,72 @@
 "use client";
+import Image from "next/image";
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { PRODUCT_CATEGORIES } from '@/constants';
 import type { ProductCategory } from '@/types';
 import Testimonials from '@/components/Testimonials';
 import Partners from '@/components/Partners';
 import {
-  WrenchScrewdriverIcon,
   CheckCircleIcon,
   BoltIcon,
-  UserGroupIcon,
-  CalendarDaysIcon,
-  BuildingOffice2Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
 } from '@/components/icons';
+import {
+  CalendarDays,
+  Cctv,
+  Fingerprint,
+  FolderCheck,
+  Handshake,
+  Network,
+  Radio,
+  Siren,
+  Workflow,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 import { useCountUp } from '@/hooks/useCountUp';
 import Link from 'next/link';
 
+const categoryIcons: Record<string, LucideIcon> = {
+  'surveillance-monitoring': Cctv,
+  'access-control': Fingerprint,
+  'alarm-safety': Siren,
+  'communication-systems': Radio,
+  'smart-it-solutions': Network,
+};
+
 const CategoryCard: React.FC<{ category: ProductCategory }> = ({
   category,
-}) => (
-  <div className="group bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
-    <div className="flex-shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-secondary mb-4 transition-colors duration-300 group-hover:bg-primary">
-      <category.icon className="h-8 w-8 text-primary transition-all duration-300 group-hover:text-white group-hover:scale-110" />
+}) => {
+  const Icon = categoryIcons[category.id];
+
+  return (
+    <div className="group bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col">
+      <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-full bg-secondary mb-4 transition-colors duration-300 group-hover:bg-primary">
+        <Icon
+          aria-hidden="true"
+          className="size-8 text-primary transition-all duration-300 group-hover:text-white group-hover:scale-110"
+        />
+      </div>
+      <h3 className="text-xl font-bold mb-2 transition-colors duration-300 group-hover:text-primary">
+        {category.name}
+      </h3>
+      <p className="text-gray-600 mb-4 grow">
+        {category.shortDescription}
+      </p>
+      <Link
+        href={category.path}
+        className="font-semibold text-primary hover:text-accent transition-colors duration-300 mt-auto flex items-center"
+      >
+        <span>Learn More</span>
+        <span className="ml-1 transition-transform duration-300 group-hover:translate-x-1">
+          &rarr;
+        </span>
+      </Link>
     </div>
-    <h3 className="text-xl font-bold mb-2 transition-colors duration-300 group-hover:text-primary">
-      {category.name}
-    </h3>
-    <p className="text-gray-600 mb-4 flex-grow">
-      {category.shortDescription}
-    </p>
-    <Link
-      href={category.path}
-      className="font-semibold text-primary hover:text-accent transition-colors duration-300 mt-auto flex items-center"
-    >
-      <span>Learn More</span>
-      <span className="ml-1 transition-transform duration-300 group-hover:translate-x-1">
-        &rarr;
-      </span>
-    </Link>
-  </div>
-);
+  );
+};
 
 const heroSlides = [
   {
@@ -77,7 +102,7 @@ const heroSlides = [
 ];
 
 const StatItem: React.FC<{
-  icon: React.ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   value: number;
   label: string;
   isVisible: boolean;
@@ -93,7 +118,10 @@ const StatItem: React.FC<{
       }`}
       style={{ transitionDelay: `${delay}ms` }}
     >
-      <Icon className="h-12 w-12 text-primary mx-auto mb-4" />
+      <Icon
+        aria-hidden="true"
+        className="size-12 text-primary mx-auto mb-4"
+      />
       <span className="block text-4xl lg:text-5xl font-extrabold text-dark">
         {count}+
       </span>
@@ -107,6 +135,7 @@ const Home: React.FC = () => {
   const [parallaxOffset, setParallaxOffset] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const intervalRef = useRef<number | null>(null);
+  const initialTimeoutRef = useRef<number | null>(null);
   const carouselRef = useRef<HTMLElement>(null);
 
   const [whoAreWeRef, whoAreWeVisible] = useScrollAnimation();
@@ -116,23 +145,31 @@ const Home: React.FC = () => {
   const [ctaRef, ctaVisible] = useScrollAnimation();
 
   const statsData = [
-    { icon: BuildingOffice2Icon, value: 100, label: 'Projects Completed' },
-    { icon: CalendarDaysIcon, value: 8, label: 'Years of Experience' },
-    { icon: UserGroupIcon, value: 40, label: 'Satisfied Clients' },
-    { icon: WrenchScrewdriverIcon, value: 15, label: 'Expert Technicians' },
+    { icon: FolderCheck, value: 100, label: 'Projects Completed' },
+    { icon: CalendarDays, value: 8, label: 'Years of Experience' },
+    { icon: Handshake, value: 40, label: 'Satisfied Clients' },
+    { icon: Wrench, value: 15, label: 'Expert Technicians' },
   ];
 
   const stopAutoPlay = useCallback(() => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
+    if (intervalRef.current !== null) clearInterval(intervalRef.current);
+    if (initialTimeoutRef.current !== null) {
+      clearTimeout(initialTimeoutRef.current);
+    }
     intervalRef.current = null;
+    initialTimeoutRef.current = null;
   }, []);
 
   const startAutoPlay = useCallback(() => {
     stopAutoPlay();
     if (!isPaused) {
-      intervalRef.current = window.setInterval(() => {
+      initialTimeoutRef.current = window.setTimeout(() => {
         setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-      }, 5000);
+        initialTimeoutRef.current = null;
+        intervalRef.current = window.setInterval(() => {
+          setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+        }, 5000);
+      }, 10000);
     }
   }, [isPaused, stopAutoPlay]);
 
@@ -187,14 +224,28 @@ const Home: React.FC = () => {
           <div
             key={slide.imageUrl}
             aria-hidden="true"
-            className={`absolute inset-0 w-full h-full bg-cover bg-center transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 w-full h-full transition-opacity duration-1000 ease-in-out ${
               index === currentSlide ? 'opacity-100 z-20' : 'opacity-0 z-10'
             }`}
             style={{
-              backgroundImage: `url(${slide.imageUrl})`,
               transform: `translateY(${parallaxOffset * 0.3}px) scale(1.1)`,
             }}
-          />
+          >
+            <Image
+              src={slide.imageUrl}
+              alt=""
+              fill
+              sizes="100vw"
+              loading={
+                index === currentSlide ||
+                index === (currentSlide + 1) % heroSlides.length
+                  ? "eager"
+                  : "lazy"
+              }
+              fetchPriority={index === 0 ? "high" : "auto"}
+              className="object-cover object-center"
+            />
+          </div>
         ))}
 
         {/* Overlay */}
@@ -320,10 +371,14 @@ const Home: React.FC = () => {
               </Link>
             </div>
             <div>
-              <img
-                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1974&auto=format&fit=crop"
+              <Image
+                src="https://images.unsplash.com/photo-1556761175-b413da4baf72?q=75&w=1200&auto=format&fit=crop"
                 alt="Professional business partners finalizing a deal in a modern office"
-                className="rounded-lg shadow-2xl w-full h-auto object-cover"
+                width={1200}
+                height={900}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                className="h-auto w-full rounded-lg object-cover shadow-2xl"
               />
             </div>
           </div>
@@ -375,7 +430,7 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
             <div className="p-6">
               <div className="flex items-center justify-center h-16 w-16 rounded-full bg-primary text-white mx-auto mb-4">
-                <WrenchScrewdriverIcon className="h-8 w-8" />
+                <Workflow aria-hidden="true" className="size-8" />
               </div>
               <h3 className="text-xl font-bold mb-2">Expert Integration</h3>
               <p className="text-gray-600">
@@ -419,7 +474,7 @@ const Home: React.FC = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-extrabold text-dark">
-              Our Product Categories
+              Our Products
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-600">
               Comprehensive solutions tailored to your security and lifestyle

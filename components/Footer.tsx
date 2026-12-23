@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { NAV_LINKS, CONTACT_INFO, PRODUCT_CATEGORIES } from '../constants';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FacebookIcon,
   TwitterIcon,
@@ -28,7 +29,14 @@ const Footer: React.FC = () => {
           {/* About Section */}
           <div>
             <Link href="/" className="text-2xl font-bold text-white tracking-wider">
-              <img src={LOGO} alt="Aran Network" className="h-10 w-auto" />
+              <Image
+                src={LOGO}
+                alt="Aran Network"
+                width={335}
+                height={247}
+                sizes="54px"
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="mt-4 text-gray-400">
               Your trusted partner in building secure, smart, and connected
@@ -83,9 +91,9 @@ const Footer: React.FC = () => {
 
           {/* Quick Links Section */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+            <h2 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
               Quick Links
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2">
               {NAV_LINKS.map((link) => (
                 <li key={link.name}>
@@ -102,9 +110,9 @@ const Footer: React.FC = () => {
 
           {/* Products Section */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+            <h2 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
               Products
-            </h4>
+            </h2>
             <ul className="mt-4 space-y-2">
               {PRODUCT_CATEGORIES.map((category) => (
                 <li key={category.id}>
@@ -121,9 +129,9 @@ const Footer: React.FC = () => {
 
           {/* Contact Info Section */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
+            <h2 className="text-sm font-semibold text-gray-300 tracking-wider uppercase">
               Contact Us
-            </h4>
+            </h2>
             <div className="mt-4 space-y-4 text-gray-400">
               <p>
                 <span className="font-semibold text-white">Address:</span>
@@ -170,7 +178,7 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="mt-12 border-t border-gray-700 pt-8 text-center text-gray-500">
+        <div className="mt-12 border-t border-gray-700 pt-8 text-center text-gray-400">
           <p>
             &copy; {currentYear} Aran Network. All rights reserved.
           </p>

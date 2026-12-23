@@ -200,7 +200,7 @@ const Products: React.FC = () => {
           </p>
           <div className="mt-8">
             <Link
-              href={`/products#${PRODUCT_CATEGORIES[0]?.id}`}
+              href={PRODUCT_CATEGORIES[0]?.path ?? '/products'}
               className="inline-block bg-primary text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-opacity-90 transition-all transform hover:scale-105"
             >
               Explore Product Categories
