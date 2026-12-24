@@ -306,15 +306,17 @@ export function PostForm({ post, categories, internalLinks = [] }: { post?: Exis
     setUploadError("")
     setIsDeletingImage(true)
     try {
-      const response = await fetch("/api/uploads", {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: imageUrl }),
-      })
-      const result = await response.json() as { error?: string }
-      if (!response.ok) throw new Error(result.error ?? "Could not remove this image.")
+      if (!post) {
+        const response = await fetch("/api/uploads", {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: imageUrl }),
+        })
+        const result = await response.json() as { error?: string }
+        if (!response.ok) throw new Error(result.error ?? "Could not remove this image.")
+      }
       form.setValue("featuredImage", "", { shouldDirty: true, shouldValidate: true })
-      setNotice("Featured image removed")
+      setNotice(post ? "Featured image removed. Save the post to delete it from storage." : "Featured image removed")
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Could not remove this image.")
     } finally {

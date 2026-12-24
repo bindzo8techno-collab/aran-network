@@ -10,6 +10,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: "Security Systems & Smart Living in Trichy | Aran Network",
   description:
     "CCTV, access control, alarm, smart home and IT networking solutions for homes and businesses in Trichy from Aran Network.",

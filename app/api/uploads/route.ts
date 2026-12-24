@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto"
-import { DeleteObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3"
+import { PutObjectCommand } from "@aws-sdk/client-s3"
 import { NextResponse } from "next/server"
 import { ensureRustfsBucket, rustfs, rustfsBucket, rustfsPublicUrl } from "@/lib/rustfs"
+import { deleteManagedPostImage, getManagedPostImageKey } from "@/lib/post-image-storage"
 import { getAdminSession } from "@/lib/auth-guard"
 
 export const runtime = "nodejs"
@@ -61,21 +62,12 @@ export async function DELETE(request: Request) {
   }
   if (typeof imageUrl !== "string") return NextResponse.json({ error: "Choose an uploaded image to remove." }, { status: 400 })
 
-  const objectPrefix = `${rustfsPublicUrl}/${rustfsBucket}/`
-  if (!imageUrl.startsWith(objectPrefix)) return NextResponse.json({ deleted: false })
-
-  let key: string
-  try {
-    key = imageUrl.slice(objectPrefix.length).split("?")[0].split("#")[0].split("/").map(decodeURIComponent).join("/")
-  } catch {
-    return NextResponse.json({ error: "Invalid image URL." }, { status: 400 })
-  }
-  if (!/^posts\/[0-9a-f-]+\.(avif|gif|jpg|png|webp)$/i.test(key)) {
+  if (!getManagedPostImageKey(imageUrl)) {
     return NextResponse.json({ error: "This image is not a managed post upload." }, { status: 400 })
   }
 
   try {
-    await rustfs.send(new DeleteObjectCommand({ Bucket: rustfsBucket, Key: key }))
+    await deleteManagedPostImage(imageUrl)
     return NextResponse.json({ deleted: true })
   } catch (error) {
     console.error("RustFS image deletion failed", error)
