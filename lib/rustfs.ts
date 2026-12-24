@@ -1,7 +1,6 @@
 import {
   CreateBucketCommand,
   HeadBucketCommand,
-  PutBucketPolicyCommand,
   S3Client,
 } from "@aws-sdk/client-s3"
 
@@ -30,19 +29,6 @@ export async function ensureRustfsBucket() {
         await rustfs.send(new CreateBucketCommand({ Bucket: rustfsBucket }))
       }
 
-      const publicReadPolicy = {
-        Version: "2012-10-17",
-        Statement: [
-          {
-            Sid: "PublicReadPostImages",
-            Effect: "Allow",
-            Principal: "*",
-            Action: ["s3:GetObject"],
-            Resource: [`arn:aws:s3:::${rustfsBucket}/*`],
-          },
-        ],
-      }
-      await rustfs.send(new PutBucketPolicyCommand({ Bucket: rustfsBucket, Policy: JSON.stringify(publicReadPolicy) }))
     })().catch((error) => {
       bucketReady = undefined
       throw error
